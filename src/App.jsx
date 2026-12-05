@@ -12,7 +12,6 @@ import oceanView from "./assets/hotel/ocean-view.avif";
 import roomMatrimonial from "./assets/hotel/room-matrimonial.avif";
 import roomDoble from "./assets/hotel/room-doble.avif";
 import suitePresidencial from "./assets/hotel/suite-presidencial.avif";
-import suiteDetail from "./assets/hotel/suite-detail.avif";
 import spaHydromassage from "./assets/hotel/spa-hydromassage.avif";
 import spaSauna from "./assets/hotel/spa-sauna.avif";
 import poolExterior from "./assets/hotel/pool-sunset.avif";
@@ -72,7 +71,6 @@ const images = {
   spa: spaHydromassage,
   spaSauna,
   suite: suitePresidencial,
-  suiteDetail,
   roomMatrimonial,
   roomDoble,
   breakfast,
@@ -1023,8 +1021,9 @@ function RoomsPage({ Link }) {
         <RoomGrid Link={Link} />
       </section>
       <HouseRules />
+      {/* Con «vista directa al mar» va una foto del estar de la Suite, nunca el baño. */}
       <ImageFeature
-        image={images.suiteDetail}
+        image={images.suite}
         eyebrow="Suite Presidencial"
         title="Vista directa al mar desde el 4.º piso."
         copy="Acceso privado mediante ascensor, cama sommier King, sofá cama con carrito, área de estar con dos sillones, vestidor y ducha escocesa."
@@ -1687,7 +1686,9 @@ function SuiteFeature({ Link }) {
     <section className="suite-feature">
       <div className="suite-feature__media hero-media--video" data-reveal>
         <img src={images.suite} alt="" loading="lazy" decoding="async" />
-        <LocalVideo name={suite.heroVideo} poster="suite-panoramica" />
+        {/* Versión para la portada: solo estar y dormitorio. El recorrido completo
+            (con el baño) queda en la página de la Suite. */}
+        <LocalVideo name="suite-portada" poster="suite-panoramica" />
       </div>
       <div className="suite-feature__content" data-reveal>
         <p className="overline">La pieza estrella</p>
