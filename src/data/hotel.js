@@ -26,9 +26,10 @@ export const whatsappBase = esComputadora
 const consultaWhatsappHref = `${whatsappBase}?phone=5491136422333&text=${encodeURIComponent(consultaWhatsapp)}`;
 
 const bicisWhatsapp = [
-  "Hola, quiero consultar por el alquiler de bicis en Valeria del Faro.",
+  "Hola, soy huésped de Valeria del Faro y quiero consultar por el alquiler de bicis.",
   "",
   "Nombre y apellido: ",
+  "Habitación o fecha de ingreso: ",
   "Día: ",
   "Horario: ",
   "Cantidad de bicis: ",
@@ -537,16 +538,18 @@ export const hotel = {
     "Cine, teatro y actividades culturales",
   ],
   // Alquiler de bicicletas. Contenido de las placas que mandó Ivan (WhatsApp,
-  // 4/12/2026). Llegan el viernes 11 de diciembre: hasta ese día la web muestra
+  // 4/12/2026). Disponibles desde el martes 15 de diciembre: hasta ese día la web muestra
   // la cuenta regresiva y después "ya disponibles". Para apagar todo lo de las
   // bicis, poner enabled en false.
   bikes: {
     enabled: true,
-    availableFrom: "2026-12-11T00:00:00-03:00",
-    dateLabel: "viernes 11 de diciembre",
-    shortDate: "11 de diciembre",
+    availableFrom: "2026-12-15T00:00:00-03:00",
+    dateLabel: "martes 15 de diciembre",
+    shortDate: "15 de diciembre",
     title: ["Tu bici te espera", "en Valeria del Faro."],
-    lead: "Alquilala en el hotel y salí a recorrer la costa a tu ritmo: bosque, historia y mar.",
+    // El alquiler es solo para quienes se hospedan (confirmado el 5/12/2026).
+    audience: "Solo para huéspedes",
+    lead: "Un servicio exclusivo para quienes se hospedan con nosotros. Alquilala en el hotel y salí a recorrer la costa a tu ritmo.",
     specs: ["R29", "Cuadro de aluminio", "Shimano 21 velocidades", "Frenos a disco", "Suspensión"],
     includes: "Casco y candado incluidos",
     whatsappHref: `${whatsappBase}?phone=5491136422333&text=${encodeURIComponent(bicisWhatsapp)}`,

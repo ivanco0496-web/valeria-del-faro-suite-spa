@@ -116,11 +116,11 @@ function BikeGlyph() {
 export function BikeStamp({ bikes }) {
   const { done } = useCountdown(bikes.availableFrom);
   const ring = done
-    ? "BICIS EN EL HOTEL · YA DISPONIBLES ·"
-    : `BICIS EN EL HOTEL · DESDE EL ${bikes.shortDate.toUpperCase()} ·`;
+    ? "BICIS PARA HUÉSPEDES · YA DISPONIBLES ·"
+    : `BICIS PARA HUÉSPEDES · DESDE EL ${bikes.shortDate.toUpperCase()} ·`;
   const label = done
-    ? "Alquiler de bicis en el hotel, ya disponible. Ver la promoción"
-    : `Bicis para alquilar desde el ${bikes.shortDate}. Ver la promoción`;
+    ? "Alquiler de bicis para huéspedes, ya disponible. Ver la promoción"
+    : `Bicis para huéspedes desde el ${bikes.shortDate}. Ver la promoción`;
 
   return (
     <a className="bike-stamp" href="#bicis" aria-label={label}>
@@ -152,7 +152,7 @@ export function BikePill({ bikes }) {
       <BikeGlyph />
       <span>
         <strong>Nuevo:</strong>{" "}
-        {done ? "alquiler de bicis en el hotel" : `bicis para alquilar desde el ${bikes.shortDate}`}
+        {done ? "alquiler de bicis para huéspedes" : `bicis para huéspedes desde el ${bikes.shortDate}`}
       </span>
     </a>
   );
@@ -173,7 +173,7 @@ function Countdown({ count, dateLabel }) {
       aria-label={`Faltan ${count.days} días y ${count.hours} horas para el ${dateLabel}`}
     >
       <p>
-        Llegan el <strong>{dateLabel}</strong>
+        Disponibles desde el <strong>{dateLabel}</strong>
       </p>
       <ul aria-hidden="true">
         {tiles.map(([unit, value]) => (
@@ -204,7 +204,7 @@ export function BikeLaunch({ bikes }) {
         <div className="bikes__copy" data-reveal>
           <p className="bikes__flag">
             <img src={brandIcon} alt="" />
-            {count.done ? "Ya en el hotel" : "Nuevo en el hotel"} · Alquiler de bicis
+            {count.done ? "Ya disponible" : "Nuevo"} · {bikes.audience}
           </p>
           <h2 id="bicis-titulo">
             {bikes.title[0]} <em>{bikes.title[1]}</em>
@@ -248,7 +248,9 @@ export function BikeLaunch({ bikes }) {
       <div className="bikes__fares" data-reveal>
         <div className="bikes__fares-head">
           <h3>Elegí cuánto pedalear</h3>
-          <p>{bikes.includes}.</p>
+          <p>
+            {bikes.audience} · {bikes.includes.toLowerCase()}.
+          </p>
         </div>
         <ul className="bikes__tickets">
           {bikes.prices.map((fare) => (
@@ -487,6 +489,9 @@ export function BikeRoutes({ bikes }) {
               Quiero mi bici
             </a>
           </div>
+          <p className="bike-routes__note">
+            {bikes.audience} · {bikes.includes.toLowerCase()}.
+          </p>
         </div>
       </div>
     </section>

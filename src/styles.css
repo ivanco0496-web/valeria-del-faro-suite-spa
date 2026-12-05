@@ -5081,7 +5081,7 @@ button:focus-visible {
 .bike-stamp text {
   fill: var(--sea-dark);
   font-family: var(--sans);
-  font-size: 13.6px;
+  font-size: 12.8px;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -5987,6 +5987,13 @@ button:focus-visible {
 
 .bike-route__tip.is-caution::before {
   background: var(--sea);
+}
+
+.bike-routes__note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
 }
 
 @media (min-width: 900px) {
