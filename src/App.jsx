@@ -3,6 +3,7 @@ import { hotel } from "./data/hotel.js";
 import { ContactCards, ReservationForm, ReservationSteps } from "./ContactForm.jsx";
 import { Lightbox, RoomGallery, useGallery, useParallax } from "./Gallery.jsx";
 import { GuestReel } from "./GuestReel.jsx";
+import { BikeLaunch, BikePill, BikeRoutes, BikeStamp } from "./Bikes.jsx";
 import { photoSrc, videoSrc } from "./media.js";
 import logo from "./assets/hotel/valeria-del-faro-logo-transparent.webp";
 import brandIcon from "./assets/hotel/valeria-del-faro-icon.png";
@@ -745,6 +746,9 @@ function VideoMomentGrid({ videoId, moments, portrait = false }) {
   );
 }
 
+// Alquiler de bicis (hotel.bikes); con enabled en false no aparece en ningún lado.
+const bikes = hotel.bikes?.enabled ? hotel.bikes : null;
+
 function HomePage({ Link }) {
   useEffect(() => {
     document.body.classList.add("is-home");
@@ -759,7 +763,9 @@ function HomePage({ Link }) {
           <LocalVideo name="hotel-hero" />
         </div>
         <div className="hero-shade" aria-hidden="true" />
+        {bikes && <BikeStamp bikes={bikes} />}
         <div className="home-hero__inner">
+          {bikes && <BikePill bikes={bikes} />}
           <p className="eyebrow">Valeria del Mar · Provincia de Buenos Aires</p>
           <h1>
             {hotel.name}
@@ -798,6 +804,8 @@ function HomePage({ Link }) {
           </article>
         </div>
       </section>
+
+      {bikes && <BikeLaunch bikes={bikes} />}
 
       <section className="section intro-section" id="experiencia">
         <SectionHeading
@@ -871,6 +879,8 @@ function HomePage({ Link }) {
         </div>
         <DistanceGrid />
       </section>
+
+      {bikes && <BikeRoutes bikes={bikes} />}
 
       <PromotionBand />
       <BookingInfo Link={Link} />
@@ -1451,6 +1461,8 @@ function ActivitiesPage({ Link }) {
         copy="Los huéspedes pueden consultar por actividades de playa, naturaleza, aventura y cultura en la zona."
         crumbs={[{ label: "Inicio", to: "/" }, { label: "Actividades" }]}
       />
+      {bikes && <BikeLaunch bikes={bikes} />}
+      {bikes && <BikeRoutes bikes={bikes} />}
       <section className="section amenity-section">
         <SectionHeading
           eyebrow="Zona"

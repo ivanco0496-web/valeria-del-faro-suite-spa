@@ -5007,3 +5007,1011 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* ──────────────────────────────────────────────────────────────────────
+   Bicis (Bikes.jsx): sello en la portada, anuncio de lanzamiento, precios
+   como boletos, pasos y recorridos desde el hotel.
+   ────────────────────────────────────────────────────────────────────── */
+.bikes,
+.bike-routes {
+  scroll-margin-top: 90px;
+}
+
+/* La novedad en la portada: píldora en celular, sello redondo en pantallas anchas. */
+.bike-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  color: var(--sea-dark);
+  background: var(--paper-soft);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 30px rgba(35, 8, 12, 0.3);
+  animation: bikeNudge 4s ease-in-out 2s infinite;
+}
+
+.bike-pill svg {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  color: var(--sea);
+}
+
+.bike-pill strong {
+  color: var(--sea);
+}
+
+@keyframes bikeNudge {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  90% {
+    transform: translateY(-4px);
+  }
+  94% {
+    transform: translateY(1px);
+  }
+}
+
+.bike-stamp {
+  display: none;
+}
+
+.bike-stamp__face {
+  width: 100%;
+  height: 100%;
+}
+
+.bike-stamp__disc {
+  fill: var(--paper-soft);
+}
+
+.bike-stamp__ring {
+  fill: none;
+  stroke: rgba(168, 35, 58, 0.28);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+.bike-stamp text {
+  fill: var(--sea-dark);
+  font-family: var(--sans);
+  font-size: 13.6px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.bike-stamp__spin {
+  transform-origin: 100px 100px;
+  animation: bikeSpin 24s linear infinite;
+}
+
+@keyframes bikeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bike-stamp__core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: var(--sea);
+}
+
+.bike-stamp__core svg {
+  width: 62px;
+  height: 62px;
+}
+
+.bike-stamp__core strong {
+  margin-top: -6px;
+  color: var(--sea-dark);
+  font-family: var(--script);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (min-width: 1100px) {
+  .bike-pill {
+    display: none;
+  }
+
+  .bike-stamp {
+    position: absolute;
+    top: 122px;
+    right: clamp(28px, 5vw, 96px);
+    z-index: 2;
+    display: block;
+    width: 184px;
+    height: 184px;
+    border-radius: 50%;
+    filter: drop-shadow(0 18px 30px rgba(35, 8, 12, 0.35));
+    transition: transform 240ms ease;
+  }
+
+  .bike-stamp:hover {
+    transform: scale(1.06) rotate(4deg);
+  }
+}
+
+/* El anuncio. */
+.bikes__launch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--paper-soft);
+  background:
+    radial-gradient(80% 100% at 100% 0%, rgba(197, 162, 102, 0.36), transparent 58%),
+    linear-gradient(140deg, #6e1727 0%, #4a0f1b 48%, #2a1014 100%);
+  box-shadow: var(--shadow);
+}
+
+.bikes__scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bikes__pines {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 220px);
+  height: 96px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='96' viewBox='0 0 220 96'%3E%3Cpath fill='%23d8c39c' d='M20 96V80L6 82l14-24-10 2 16-30 16 30-10-2 14 24-14-2v16zM96 96V84l-12 2 12-20-8 1 14-25 14 25-8-1 12 20-12-2v12zM168 96V76l-16 3 16-27-12 2 18-34 18 34-12-2 16 27-16-3v20z'/%3E%3C/svg%3E")
+    repeat-x left bottom / 220px 96px;
+  opacity: 0.12;
+  animation: bikePines 26s linear infinite;
+}
+
+@keyframes bikePines {
+  to {
+    transform: translateX(-220px);
+  }
+}
+
+.bikes__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 28px 20px 8px;
+}
+
+.bikes__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid rgba(216, 195, 156, 0.45);
+  border-radius: 999px;
+  color: var(--sand);
+  background: rgba(255, 253, 248, 0.07);
+  font-size: 0.68rem;
+  font-weight: 850;
+  line-height: 1.3;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.bikes__flag img {
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--paper-soft);
+}
+
+.bikes h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.35rem, 7.4vw, 4.1rem);
+  font-weight: var(--w-display);
+  line-height: 1.02;
+}
+
+.bikes h2 em {
+  display: block;
+  color: var(--sand);
+  font-style: italic;
+}
+
+.bikes__lead {
+  max-width: 36ch;
+  margin: 0;
+  color: rgba(255, 253, 248, 0.86);
+  line-height: 1.65;
+}
+
+.bikes__countdown p {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+}
+
+.bikes__countdown strong {
+  color: var(--sand);
+}
+
+.bikes__countdown {
+  width: 100%;
+}
+
+.bikes__countdown ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 68px));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bikes__countdown li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 11px 4px 9px;
+  border: 1px solid rgba(255, 253, 248, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.09);
+}
+
+.bikes__digit {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.05rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  animation: bikeTick 360ms ease;
+}
+
+@keyframes bikeTick {
+  from {
+    opacity: 0.15;
+    transform: translateY(-7px);
+  }
+}
+
+.bikes__countdown small {
+  color: var(--sand);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.bikes__ready {
+  margin: 0;
+  color: var(--sand);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.bikes__copy .action-row {
+  margin-top: 4px;
+}
+
+/* La bici sobre el sol de la tarde, llegando por la ruta. */
+.bikes__stage {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding: 34px 14px 24px;
+}
+
+.bikes__rider {
+  position: relative;
+  width: min(100%, 540px);
+}
+
+.bikes__rider::before {
+  content: "";
+  position: absolute;
+  inset: -18% -4% -12%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fffaf1 0%, #f8ecd6 56%, #ead1a5 80%, rgba(234, 209, 165, 0.28) 92%, rgba(234, 209, 165, 0) 100%);
+}
+
+.bikes__bike {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 9px rgba(60, 28, 12, 0.22));
+}
+
+.bikes__stage[data-ride="waiting"] .bikes__rider {
+  opacity: 0;
+}
+
+.bikes__stage[data-ride="riding"] .bikes__rider {
+  animation: bikeArrive 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.bikes__stage[data-ride="riding"] .bikes__bike {
+  animation: bikeBob 2.6s ease-in-out 1.7s infinite;
+}
+
+@keyframes bikeArrive {
+  from {
+    opacity: 0;
+    transform: translateX(-45%) rotate(-3deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translateX(2.5%) rotate(0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bikeBob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.bikes__road {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  margin-top: -4px;
+  background: repeating-linear-gradient(90deg, rgba(216, 195, 156, 0.9) 0 24px, transparent 24px 44px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  animation: bikeRoad 900ms linear infinite;
+}
+
+@keyframes bikeRoad {
+  to {
+    background-position-x: -44px;
+  }
+}
+
+.bikes__specs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bikes__specs li {
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 253, 248, 0.22);
+  border-radius: 999px;
+  color: rgba(255, 253, 248, 0.92);
+  background: rgba(20, 6, 9, 0.32);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+/* Precios como boletos. */
+.bikes__fares {
+  display: grid;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.bikes__fares-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+}
+
+.bikes__fares-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4.4vw, 2.2rem);
+  font-weight: var(--w-display);
+}
+
+.bikes__fares-head p {
+  margin: 0;
+  color: var(--sea);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.bikes__tickets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bike-ticket {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 18px 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-soft);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.bike-ticket::before,
+.bike-ticket::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.bike-ticket::before {
+  left: -9px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.bike-ticket::after {
+  right: -9px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.bike-ticket:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.bike-ticket span {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.bike-ticket strong {
+  justify-self: stretch;
+  padding-top: 14px;
+  border-top: 1.5px dashed rgba(42, 23, 18, 0.18);
+  color: var(--sea-dark);
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 6vw, 2.3rem);
+  font-weight: 420;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Cómo se alquila y la hora en bici. */
+.bikes__how {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.bikes__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bikes__steps::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 12.5%;
+  left: 12.5%;
+  border-top: 2px dashed rgba(168, 35, 58, 0.3);
+}
+
+.bikes__steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.bikes__steps li > span {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--sea);
+  border-radius: 50%;
+  color: var(--sea);
+  background: var(--paper-soft);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+.bikes__steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.bikes__steps strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+
+.bikes__routine {
+  padding: 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(125deg, rgba(255, 253, 248, 0.94), rgba(241, 227, 215, 0.94));
+}
+
+.bikes__routine h3 {
+  margin: 0 0 8px;
+  color: var(--sea-dark);
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 4.6vw, 2.3rem);
+  font-style: italic;
+  font-weight: var(--w-display);
+}
+
+.bikes__routine p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.bikes__routine ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bikes__routine li {
+  padding-left: 14px;
+  border-left: 2px solid var(--champagne);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.bikes__routine li strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+}
+
+@media (min-width: 720px) {
+  .bikes__tickets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .bikes__launch {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    min-height: 540px;
+  }
+
+  .bikes__copy {
+    align-content: center;
+    padding: 48px 0 48px 52px;
+  }
+
+  .bikes h2 {
+    font-size: clamp(2.5rem, 4.5vw, 4.1rem);
+  }
+
+  .bikes__stage {
+    align-content: center;
+    padding: 56px 34px 40px 10px;
+  }
+
+  .bikes__how {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+  }
+}
+
+/* Recorridos y mapa. */
+.bike-routes__grid {
+  display: grid;
+  gap: 24px;
+}
+
+.bike-map {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 440px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f8f1e4;
+  box-shadow: var(--shadow-soft);
+}
+
+.bike-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bike-map__note {
+  position: absolute;
+  bottom: 8px;
+  left: 14px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.bike-map__sea {
+  fill: #cde1db;
+}
+
+.bike-map__sand {
+  fill: none;
+  stroke: #ecd9b4;
+  stroke-width: 14;
+}
+
+.bike-map__wave {
+  fill: none;
+  stroke: #8fbcb2;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  animation: bikeWave 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes bikeWave {
+  to {
+    transform: translateX(9px);
+  }
+}
+
+.bike-map__street {
+  fill: none;
+  stroke: rgba(133, 86, 63, 0.13);
+  stroke-width: 2;
+}
+
+.bike-map__sea-name {
+  fill: #4f7d74;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 0.12em;
+}
+
+.bike-map__north path {
+  fill: var(--clay);
+}
+
+.bike-map__north text {
+  fill: var(--clay);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.bike-map__hills path {
+  fill: none;
+  stroke: #a9b489;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.bike-map__pines path {
+  fill: #7d8c63;
+}
+
+.bike-map__route {
+  fill: none;
+  stroke: rgba(133, 86, 63, 0.42);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+}
+
+.bike-map__route--active {
+  stroke: var(--sea);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+}
+
+.bike-map[data-seen="true"] .bike-map__route--active {
+  animation: bikeDraw 2.6s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+@keyframes bikeDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bike-map__spot {
+  cursor: pointer;
+  color: var(--sea-dark);
+}
+
+.bike-map__spot circle {
+  fill: var(--paper-soft);
+  stroke: var(--champagne);
+  stroke-width: 2;
+}
+
+.bike-map__spot path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bike-map__spot.is-active {
+  color: var(--paper-soft);
+}
+
+.bike-map__spot.is-active circle {
+  fill: var(--sea-dark);
+  stroke: var(--sea-dark);
+}
+
+.bike-map__label {
+  fill: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 450;
+}
+
+.bike-map__km {
+  fill: var(--sea);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.bike-map__sub {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bike-map__hotel circle {
+  fill: var(--paper-soft);
+  stroke: var(--sea);
+  stroke-width: 2;
+}
+
+.bike-map__rider {
+  pointer-events: none;
+}
+
+.bike-map__rider > circle {
+  fill: #2f7f6e;
+  stroke: var(--paper-soft);
+  stroke-width: 2.5;
+}
+
+.bike-map__rider g {
+  fill: none;
+  stroke: #fffdf8;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bike-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bike-tabs button {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-height: 64px;
+  padding: 9px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--paper-soft);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.bike-tabs button strong {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.bike-tabs button span {
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 850;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.bike-tabs button:hover {
+  border-color: rgba(168, 35, 58, 0.4);
+}
+
+.bike-tabs button[aria-selected="true"] {
+  border-color: var(--sea-dark);
+  color: var(--paper-soft);
+  background: var(--sea-dark);
+}
+
+.bike-tabs button[aria-selected="true"] span {
+  color: var(--sand);
+}
+
+.bike-route {
+  margin-top: 22px;
+  animation: bikeFade 480ms ease;
+}
+
+@keyframes bikeFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.bike-route h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5.2vw, 2.9rem);
+  font-weight: var(--w-display);
+  line-height: 1.08;
+}
+
+.bike-route h3 em {
+  display: block;
+  color: var(--sea-dark);
+  font-style: italic;
+}
+
+.bike-route__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.bike-route__stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.bike-route__stats dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4.6vw, 2.1rem);
+}
+
+.bike-route__stats dt {
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.bike-route p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.bike-route .bike-route__tip {
+  position: relative;
+  margin-top: 12px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.bike-route__tip::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clay);
+}
+
+.bike-route .bike-route__tip.is-caution {
+  color: var(--sea);
+  font-weight: 650;
+}
+
+.bike-route__tip.is-caution::before {
+  background: var(--sea);
+}
+
+@media (min-width: 900px) {
+  .bike-routes__grid {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    align-items: center;
+    gap: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bike-pill,
+  .bike-stamp__spin,
+  .bikes__pines,
+  .bikes__road,
+  .bikes__digit,
+  .bike-map__wave,
+  .bike-route,
+  .bikes__stage[data-ride="riding"] .bikes__rider,
+  .bikes__stage[data-ride="riding"] .bikes__bike,
+  .bike-map[data-seen="true"] .bike-map__route--active {
+    animation: none;
+  }
+
+  .bikes__stage[data-ride="waiting"] .bikes__rider {
+    opacity: 1;
+  }
+}

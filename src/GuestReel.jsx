@@ -1,5 +1,6 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { photoSrc } from "./media.js";
+import { useReducedMotion } from "./useReducedMotion.js";
 import poolSunset from "./assets/hotel/pool-sunset.avif";
 import heroPoolGlass from "./assets/hotel/hero-pool-glass.avif";
 import breakfast from "./assets/hotel/breakfast.avif";
@@ -59,24 +60,6 @@ const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
 const wrap = (index, total) => ((index % total) + total) % total;
 const cls = (...names) => names.filter(Boolean).join(" ");
 const pad = (value) => String(value).padStart(2, "0");
-
-function useReducedMotion() {
-  const query = "(prefers-reduced-motion: reduce)";
-  const [reduced, setReduced] = useState(
-    () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches,
-  );
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return undefined;
-    const media = window.matchMedia(query);
-    const update = () => setReduced(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  return reduced;
-}
 
 const ICONS = {
   prev: <path d="M14.5 5.5 8 12l6.5 6.5" />,

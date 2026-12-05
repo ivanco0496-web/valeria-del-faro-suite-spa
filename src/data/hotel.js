@@ -25,6 +25,16 @@ export const whatsappBase = esComputadora
 
 const consultaWhatsappHref = `${whatsappBase}?phone=5491136422333&text=${encodeURIComponent(consultaWhatsapp)}`;
 
+const bicisWhatsapp = [
+  "Hola, quiero consultar por el alquiler de bicis en Valeria del Faro.",
+  "",
+  "Nombre y apellido: ",
+  "Día: ",
+  "Horario: ",
+  "Cantidad de bicis: ",
+  "Tiempo (1 hora, medio día, día o semana): ",
+].join("\n");
+
 export const hotel = {
   name: "Valeria del Faro",
   descriptor: "Suite & Spa",
@@ -526,6 +536,76 @@ export const hotel = {
     "Tirolesa, paintball, arco y flecha y mini cuatriciclos",
     "Cine, teatro y actividades culturales",
   ],
+  // Alquiler de bicicletas. Contenido de las placas que mandó Ivan (WhatsApp,
+  // 4/12/2026). Llegan el viernes 11 de diciembre: hasta ese día la web muestra
+  // la cuenta regresiva y después "ya disponibles". Para apagar todo lo de las
+  // bicis, poner enabled en false.
+  bikes: {
+    enabled: true,
+    availableFrom: "2026-12-11T00:00:00-03:00",
+    dateLabel: "viernes 11 de diciembre",
+    shortDate: "11 de diciembre",
+    title: ["Tu bici te espera", "en Valeria del Faro."],
+    lead: "Alquilala en el hotel y salí a recorrer la costa a tu ritmo: bosque, historia y mar.",
+    specs: ["R29", "Cuadro de aluminio", "Shimano 21 velocidades", "Frenos a disco", "Suspensión"],
+    includes: "Casco y candado incluidos",
+    whatsappHref: `${whatsappBase}?phone=5491136422333&text=${encodeURIComponent(bicisWhatsapp)}`,
+    prices: [
+      { label: "1 hora", price: "$12.000" },
+      { label: "Medio día", price: "$28.000" },
+      { label: "Día", price: "$45.000" },
+      { label: "Semana", price: "$200.000" },
+    ],
+    steps: [
+      { title: "Elegís", text: "la bici" },
+      { title: "Pagás", text: "con QR" },
+      { title: "Retirás", text: "con tu DNI" },
+      { title: "Devolvés", text: "la bici" },
+    ],
+    routine: {
+      title: "No cortes tu rutina.",
+      text: "Si en casa pedaleás o hacés actividad, en vacaciones también podés: una hora cada mañana o cada tarde, entre el bosque y el mar.",
+      moments: [
+        { when: "A la mañana", how: "con la fresca" },
+        { when: "A la tarde", how: "con la luz dorada" },
+      ],
+    },
+    // Recorridos desde el hotel. `id` define el dibujo en el mapa (Bikes.jsx).
+    routes: [
+      {
+        id: "carilo",
+        place: "Cariló",
+        tag: "En pareja",
+        title: ["Cariló, de a dos,", "entre los pinos."],
+        km: "3,2 km",
+        time: "15–20 min",
+        text: "Pedaleá por el bosque hasta el centro comercial de Cariló. Desde ahí, el circuito “Corazón histórico” (4,3 km): la capilla del Gran Cristo, la antigua proveeduría y la Av. Constancia.",
+        tip: "Calles de arena entre pinos: ritmo tranquilo, sin apuro.",
+      },
+      {
+        id: "ostende",
+        place: "Ostende",
+        tag: "En familia",
+        title: ["Ostende y su", "historia junto al mar."],
+        km: "2 km",
+        time: "10–15 min",
+        text: "El Viejo Hotel Ostende (1913), donde paró Saint-Exupéry, las ruinas de la Rambla de los Belgas y La Elenita, la casita de veraneo de Frondizi. Circuito Histórico: 3,2 km.",
+        tip: "Calles tranquilas de barrio, cerca de la costa.",
+      },
+      {
+        id: "golf",
+        place: "Golf de Pinamar",
+        tab: "El Golf",
+        tag: "Deportivo",
+        title: ["Lomas y bajadas", "en el Golf de Pinamar."],
+        km: "6 km",
+        time: "25–30 min",
+        text: "Llegá al inicio del “Paseo por el Golf” (Av. Bunge y Marco Polo) y sumá sus 8,7 km de lomas y bajadas, entre esculturas y la cancha de golf. Ida y vuelta, más de 20 km.",
+        tip: "Último tramo por Av. del Libertador y Av. Constitución, con tránsito: andá con precaución.",
+        caution: true,
+      },
+    ],
+  },
   promotion: {
     // Para apagarla, poner enabled en false. Textos editables acá.
     // Apagada el 18/11/2026: la promo 3x2 / 5x4 no está vigente.
